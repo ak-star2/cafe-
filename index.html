@@ -3,9 +3,1254 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
+    <meta name="description" content="Aura Café - Experience premium specialty coffee, artisanal pastries, and a cozy workspace atmosphere.">
+    <title>Aura Café | Crafted Coffee, Fresh Moments</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES & DESIGN SYSTEM
+        ========================================= */
+        :root {
+            --primary-dark: #2c1e16;
+            --primary-light: #fbf8f1;
+            --accent-gold: #c6a87c;
+            --accent-gold-hover: #b09265;
+            --text-dark: #3e2723;
+            --text-light: #fbf8f1;
+            --text-muted: #795c4b;
+            --white: #ffffff;
+            
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Outfit', sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            --shadow-premium: 0 15px 35px rgba(44, 30, 22, 0.05);
+            --shadow-hover: 0 20px 40px rgba(44, 30, 22, 0.12);
+        }
+
+        /* =========================================
+           RESET & BASE STYLES
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Offset for sticky nav */
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--primary-light);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        img { width: 100%; display: block; object-fit: cover; }
+        
+        /* =========================================
+           GLOBAL UTILITIES & ANIMATIONS
+        ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--accent-gold);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 50px;
+        }
+
+        /* Scroll Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 16px 38px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(198, 168, 124, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Loading Screen Animation */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 3px solid rgba(198, 168, 124, 0.2);
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0; left: 0;
+            padding: 30px 0;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(44, 30, 22, 0.98);
+            padding: 18px 0;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links li a {
+            color: var(--primary-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--primary-light);
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--primary-light);
+            overflow: hidden;
+            /* Premium Unsplash Fallback Image if video fails to load */
+            background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=90') center/cover no-repeat;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(26,17,13,0.5), rgba(26,17,13,0.8));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-size: 5.5rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 45px;
+            letter-spacing: 1px;
+            color: rgba(251, 248, 241, 0.85);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        /* =========================================
+           ABOUT SECTION
+        ========================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+        .about-img img {
+            border-radius: 4px;
+            box-shadow: var(--shadow-premium);
+            height: 550px;
+        }
+        .about-img::after {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px; bottom: 20px; left: 20px;
+            border: 1px solid var(--accent-gold);
+            z-index: -1;
+            transition: var(--transition-smooth);
+        }
+        .about-grid:hover .about-img::after {
+            transform: translate(-8px, 8px);
+        }
+
+        .about-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+            font-weight: 400;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           MENU SECTION
+        ========================================= */
+        .menu-section {
+            background-color: var(--white);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: var(--primary-light);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition-smooth);
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-img {
+            height: 280px;
+            overflow: hidden;
+        }
+        .menu-img img {
+            width: 100%; height: 100%;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .menu-card:hover .menu-img img {
+            transform: scale(1.08);
+        }
+
+        .menu-info {
+            padding: 30px;
+            text-align: center;
+        }
+        .menu-info h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        .menu-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            min-height: 44px; /* Keeps cards uniform */
+        }
+        .price {
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            font-family: var(--font-body);
+        }
+
+        /* =========================================
+           WHY CHOOSE US
+        ========================================= */
+        .features-section {
+            background: var(--primary-dark);
+            color: var(--primary-light);
+        }
+        .features-section .section-title { color: var(--primary-light); }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 45px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .feature-item {
+            padding: 20px;
+            transition: var(--transition-smooth);
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+        .feature-item i {
+            font-size: 2.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+        }
+        .feature-item h3 { 
+            margin-bottom: 15px; 
+            font-size: 1.5rem; 
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .feature-item p { 
+            font-size: 0.95rem; 
+            opacity: 0.75; 
+            font-weight: 300;
+        }
+
+        /* =========================================
+           GALLERY (MASONRY LAYOUT)
+        ========================================= */
+        .gallery-masonry {
+            column-count: 3;
+            column-gap: 25px;
+        }
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--shadow-premium);
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 30, 22, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(3px);
+        }
+        .gallery-overlay i {
+            color: #fff;
+            font-size: 2.2rem;
+            transform: scale(0.8);
+            transition: var(--transition-smooth);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        /* =========================================
+           TESTIMONIALS
+        ========================================= */
+        .testimonials { background-color: var(--white); }
+        
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .testi-card {
+            background: var(--primary-light);
+            padding: 50px 35px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(198, 168, 124, 0.1);
+        }
+        .testi-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow-hover);
+        }
+        .testi-img {
+            width: 85px; height: 85px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+        }
+        .stars { color: var(--accent-gold); margin-bottom: 20px; font-size: 0.9rem; }
+        .testi-text { 
+            font-style: italic; 
+            color: var(--text-muted); 
+            margin-bottom: 25px; 
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+        .testi-name { font-weight: 600; font-family: var(--font-heading); font-size: 1.4rem; color: var(--primary-dark); }
+
+        /* =========================================
+           RESERVATION FORM SECTION
+        ========================================= */
+        .reservation {
+            background: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80') center/cover fixed no-repeat;
+            position: relative;
+        }
+        .reservation::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 17, 13, 0.82);
+        }
+        .res-container {
+            position: relative;
+            z-index: 5;
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 60px;
+            border-radius: 6px;
+            box-shadow: var(--shadow-hover);
+        }
+        .res-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .form-group.full { grid-column: 1 / -1; }
+        .res-form input, .res-form select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #e2ece9;
+            background-color: var(--primary-light);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+        .res-form input:focus, .res-form select:focus {
+            border-color: var(--accent-gold);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(198, 168, 124, 0.1);
+        }
+        .res-form button {
+            grid-column: 1 / -1;
+            width: 100%;
+            border: none;
+            margin-top: 10px;
+        }
+
+        /* =========================================
+           CONTACT & MAP SECTION
+        ========================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 70px;
+            align-items: stretch;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 40px;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+        .info-item i {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            background: rgba(198, 168, 124, 0.1);
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .info-item h4 {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+        .info-item p {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: 0;
+            border-radius: 6px;
+            box-shadow: var(--shadow-premium);
+        }
+
+        /* =========================================
+           FOOTER & NEWSLETTER
+        ========================================= */
+        footer {
+            background: #140d0a;
+            color: var(--primary-light);
+            padding: 90px 0 30px;
+            text-align: center;
+        }
+        .newsletter {
+            margin-bottom: 50px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .newsletter h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        .newsletter p {
+            color: rgba(251, 248, 241, 0.6);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .newsletter input {
+            padding: 18px 25px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            width: 100%;
+            font-family: var(--font-body);
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-right: none;
+        }
+        .newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+        .newsletter input:focus { background: rgba(255,255,255,0.1); }
+        .newsletter button {
+            padding: 18px 35px;
+            border: none;
+            background: var(--accent-gold);
+            color: #fff;
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .newsletter button:hover { background: var(--accent-gold-hover); }
+        
+        .footer-social {
+            margin-bottom: 40px;
+        }
+        .footer-social a {
+            display: inline-block;
+            width: 45px; height: 45px;
+            background: rgba(255,255,255,0.04);
+            line-height: 45px;
+            border-radius: 50%;
+            margin: 0 12px;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-social a:hover {
+            background: var(--accent-gold);
+            color: #fff;
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+        }
+        .copyright {
+            opacity: 0.4;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 30px;
+            margin-top: 40px;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           FLOATING INTERACTION ELEMENTS
+        ========================================= */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 35px; left: 35px;
+            background: #25D366;
+            color: #fff;
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 990;
+            transition: var(--transition-smooth);
+        }
+        .floating-whatsapp:hover { 
+            transform: scale(1.1) translateY(-3px); 
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 35px; right: 35px;
+            background: var(--accent-gold);
+            color: #fff;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 25px rgba(198, 168, 124, 0.3);
+            z-index: 990;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+        .back-to-top.show {
+            opacity: 1; visibility: visible;
+        }
+        .back-to-top:hover { 
+            background: var(--primary-dark); 
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES
+        ========================================= */
+        @media (max-width: 1024px) {
+            .section-title { font-size: 3rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+            .about-img img { height: 450px; }
+            .gallery-masonry { column-count: 2; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 280px; height: 100vh;
+                background: rgba(44, 30, 22, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: var(--transition-smooth);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; z-index: 1001; }
+            .hero-content h1 { font-size: 3.2rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .hero-btns { flex-direction: column; gap: 15px; }
+            .gallery-masonry { column-count: 1; }
+            .res-form { grid-template-columns: 1fr; }
+            .res-container { padding: 40px 20px; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter input { border-radius: 4px; border-right: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; text-align: center;}
+            .newsletter button { border-radius: 4px; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome</h1>
+
+    <div id="loader" role="status" aria-label="Loading application">
+        <div class="spinner"></div>
+    </div>
+
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" aria-label="Aura Homepage">AURA.</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <video class="video-bg" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=90">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-coffee-into-a-cup-42319-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Crafted Coffee,<br>Fresh Moments</h1>
+            <p>Experience the delicate art of modern single-origin specialty coffee paired with fresh, morning-baked pastries.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#reserve" class="btn btn-outline">Reserve a Table</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding" id="about">
+        <div class="container about-grid">
+            <div class="about-img reveal">
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=800&q=80" alt="Artisan Barista precisely crafting an espresso extraction stroke">
+            </div>
+            <div class="about-text reveal">
+                <p class="section-subtitle">Our Heritage</p>
+                <h2>A Passion for the Perfect Extraction</h2>
+                <p>Born from a relentless obsession with origin flavor notes, Aura Café was built to act as an aesthetic refuge for true coffee purists and casual drinkers alike.</p>
+                <p>Our veteran baristas treat roast profiles with deep culinary respect. From small-batch single-estate beans down to flaky hand-lamination structural layers in our croissants, we bring distinction to your morning routine.</p>
+                <a href="#menu" class="btn btn-primary" style="margin-top: 15px;">Discover Our Taste</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding menu-section" id="menu">
+        <div class="container">
+            <p class="section-subtitle reveal">Handpicked Selection</p>
+            <h2 class="section-title reveal">Our Signature Menu</h2>
+            
+            <div class="menu-grid">
+                <div class="menu-card reveal">
+                    <div class="menu-img">
+                        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" alt="Aura Specialty House Blend Espresso">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Classic Espresso</h3>
+                        <p>Rich, full-bodied extraction boasting complex notes of bright citrus and dynamic dark cocoa.</p>
+                        <span class="price">$3.75</span>
+                    </div>
+                </div>
+                
+                <div class="menu-card reveal">
+                    <div class="menu-img">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" alt="Artisanal Hand-crafted Caramel Macchiato Latte">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Velvet Caramel Latte</h3>
+                        <p>Silky textured milk microfoam poured directly over double-shot espresso, drizzled with organic vanilla.</p>
+                        <span class="price">$5.25</span>
+                    </div>
+                </div>
+
+                <div class="menu-card reveal">
+                    <div class="menu-img">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Nitrogen infused smooth cold brew glass coffee">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Nitro Cold Brew</h3>
+                        <p>Slowly steeped for 18 hours, nitrogen-infused on tap for an ultra-creamy head and sweet finish.</p>
+                        <span class="price">$5.50</span>
+                    </div>
+                </div>
+
+                <div class="menu-card reveal">
+                    <div class="menu-img">
+                        <img src="https://images.unsplash.com/photo-1549903072-7e6e08290d9a?auto=format&fit=crop&w=600&q=80" alt="Fresh authentic buttery French croissant pastry">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Artisan Croissant</h3>
+                        <p>Flaky, crisp golden outer layers with tender, rich laminated layers made with authentic butter.</p>
+                        <span class="price">$4.50</span>
+                    </div>
+                </div>
+
+                <div class="menu-card reveal">
+                    <div class="menu-img">
+                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Gourmet toasted sourdough turkey panino sandwich">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Sourdough Panino</h3>
+                        <p>House pan-smoked turkey breast layered with aged provolone cheese, wild rocket, and aioli dressing.</p>
+                        <span class="price">$9.50</span>
+                    </div>
+                </div>
+
+                <div class="menu-card reveal">
+                    <div class="menu-img">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Decadent slice of premium dark chocolate layered cake">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Dark Ganache Slice</h3>
+                        <p>Decadent multi-layered single origin dark chocolate sponge cake enveloped in rich cocoa frosting.</p>
+                        <span class="price">$6.75</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding features-section">
+        <div class="container">
+            <p class="section-subtitle reveal">The Craft Standard</p>
+            <h2 class="section-title reveal">Why Experience Aura</h2>
+            
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <i class="fas fa-seedling" aria-hidden="true"></i>
+                    <h3>Specialty Crops</h3>
+                    <p>Ethically traded single-origin varieties scored consistently above 85 on global scales.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-fire-burner" aria-hidden="true"></i>
+                    <h3>Micro-Roasts</h3>
+                    <p>Roasted in precision weekly batches locally to target peak flavor-note retention intervals.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-couch" aria-hidden="true"></i>
+                    <h3>Curated Lounges</h3>
+                    <p>Acoustically insulated structural design suited perfectly for clean workflow performance.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                    <h3>Gigabit Wi-Fi</h3>
+                    <p>High-speed wireless data structures built explicitly for digital professionals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="gallery">
+        <div class="container">
+            <p class="section-subtitle reveal">Visual Impressions</p>
+            <h2 class="section-title reveal">Moments From Aura</h2>
+            
+            <div class="gallery-masonry">
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Detailed close shot displaying accurate tulip pattern latte art">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=80" alt="Premium glossy freshly roasted brown coffee beans collection grid">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Beautiful sunlit indoor layout of empty aesthetic Scandinavian design café lounge">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Barista performing elegant precise manual pour-over hot water distribution brew method">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1600354460613-2dfad5080e46?auto=format&fit=crop&w=600&q=80" alt="A variety of freshly-baked French croissants displayed elegantly inside clean glass bakery counter shelf">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1521017430205-959baefafa81?auto=format&fit=crop&w=600&q=80" alt="Diverse friends group chatting pleasantly and drinking drinks over modern sleek marble café table counter">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding testimonials" id="reviews">
+        <div class="container">
+            <p class="section-subtitle reveal">Verified Impressions</p>
+            <h2 class="section-title reveal">What Our Guests Say</h2>
+            
+            <div class="testi-grid">
+                <div class="testi-card reveal">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Guest Sarah Jenkins avatar portrait" class="testi-img">
+                    <div class="stars" aria-label="5 out of 5 stars evaluation">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testi-text">"Unquestionably the cleanest flat white note extraction I have experienced outside of Melbourne. Aura brings deep structural discipline to coffee roasting."</p>
+                    <h3 class="testi-name">Sarah Jenkins</h3>
+                </div>
+                <div class="testi-card reveal">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Guest Marcus Cole avatar portrait" class="testi-img">
+                    <div class="stars" aria-label="5 out of 5 stars evaluation">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testi-text">"A perfect laptop workflow setup. The workspace layout design ensures privacy, the gigabit connection line doesn't stutter, and snacks are exceptional."</p>
+                    <h3 class="testi-name">Marcus Cole</h3>
+                </div>
+                <div class="testi-card reveal">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Guest Emily Rose avatar portrait" class="testi-img">
+                    <div class="stars" aria-label="5 out of 5 stars evaluation">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testi-text">"The mid-century luxury minimalist spatial arrangement is striking, but the genuine care with which the staff outlines origins is the real win."</p>
+                    <h3 class="testi-name">Emily Rose</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reservation" id="reserve">
+        <div class="container">
+            <div class="res-container reveal">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <p class="section-subtitle" style="margin-bottom: 10px;">Secure Seating Space</p>
+                    <h2 class="section-title" style="margin-bottom: 0; font-size:3rem;">Reserve Your Table</h2>
+                </div>
+                <form class="res-form" id="reservationForm">
+                    <div class="form-group">
+                        <input type="text" id="resName" placeholder="Your Name" required aria-label="Full Name Input Field">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="resEmail" placeholder="Your Email Address" required aria-label="Email Input Field">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="resPhone" placeholder="Mobile Phone Number" required aria-label="Phone Input Field">
+                    </div>
+                    <div class="form-group">
+                        <select id="resGuests" required aria-label="Select Total Guest Capacity Field">
+                            <option value="" disabled selected>Number of Guests</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4+ Guests Lounge</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="resDate" required aria-label="Select Target Day Calendar Field">
+                    </div>
+                    <div class="form-group">
+                        <input type="time" id="resTime" required aria-label="Select Clock Hour Input Field">
+                    </div>
+                    <div class="form-group full">
+                        <button type="submit" class="btn btn-primary">Confirm Booking Matrix</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <p class="section-subtitle reveal">Find Us Locally</p>
+            <h2 class="section-title reveal">Plan Your Visit</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <div>
+                            <h4>Location Address</h4>
+                            <p>123 Coffee Avenue, Artisan District<br>New York, NY 10012</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <div>
+                            <h4>Operational Hours</h4>
+                            <p>Monday - Friday: 7:00 AM - 8:00 PM<br>Saturday - Sunday: 8:00 AM - 9:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                        <div>
+                            <h4>Direct Communications</h4>
+                            <p>+1 (555) 123-4567<br>concierge@auracafe.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.3644419612085!2d-73.99677352342938!3d40.73202353638426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25990b23d7265%3A0xbe36f86802f06740!2sArtisan%20Espresso!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Aura Cafe Local Map Location"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="newsletter reveal">
+                <h3>Join The Aura Register</h3>
+                <p>Receive immediate alerts regarding small-batch, single-origin bean arrivals and private culinary tasting drops.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your Luxury Email ID" required aria-label="Newsletter Subscription Entry">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+            
+            <div class="footer-social reveal">
+                <a href="#" aria-label="Follow Aura on Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Follow Aura on Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Follow Aura on Threads"><i class="fab fa-threads"></i></a>
+                <a href="#" aria-label="Follow Aura on TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p class="copyright">© 2026 Aura Café. All Premium Rights Reserved. Devised for elite commercial use cases.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/15551234567" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Direct Workspace Chat Connection with Concierge">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <div class="back-to-top" id="backToTop" role="button" aria-label="Scroll interface views back up to top index pointer">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Smooth Loader Disposal Interface Elements
+            const loader = document.getElementById('loader');
+            if (loader) {
+                window.addEventListener('load', () => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                    }, 500);
+                });
+                // Fallback escape if window load hook fires prematurely
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }, 2500);
+            }
+
+            // 2. Navigation Styling Shift Matrix on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }, { passive: true });
+
+            // 3. Mobile Navigation Hamburger Menu Toggle Linkage
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', () => {
+                    const isActive = navLinks.classList.toggle('active');
+                    menuToggle.setAttribute('aria-expanded', isActive);
+                    const icon = menuToggle.querySelector('i');
+                    if (isActive) {
+                        icon.classList.replace('fa-bars', 'fa-times');
+                    } else {
+                        icon.classList.replace('fa-times', 'fa-bars');
+                    }
+                });
+
+                // Dismiss mobile view panel systematically on internal dynamic jumps
+                document.querySelectorAll('.nav-links li a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        menuToggle.querySelector('i').classList.replace('fa-times', 'fa-bars');
+                    });
+                });
+            }
+
+            // 4. Scroll Reveal Intersections Observer Setup Engine
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: "0px 0px -40px 0px"
+                });
+
+                revealElements.forEach(element => revealObserver.observe(element));
+            } else {
+                // Instantly present elements if client device running archaic software engine
+                revealElements.forEach(element => element.classList.add('active'));
+            }
+
+            // 5. Back To Top Deployment Module Logic
+            const backToTopBtn = document.getElementById('backToTop');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 600) {
+                        backToTopBtn.classList.add('show');
+                    } else {
+                        backToTopBtn.classList.remove('show');
+                    }
+                }, { passive: true });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // 6. Practical Demo Validation Form Submissions Hook Hooks
+            const resForm = document.getElementById('reservationForm');
+            if (resForm) {
+                resForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Thank you for choosing Aura. Your premium booking request has been locked into our database. A verification concierge text will arrive shortly.');
+                    resForm.reset();
+                });
+            }
+
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Welcome to the Register. Your address details have been securely logged.');
+                    newsletterForm.reset();
+                });
+            }
+        });
+    </script>
 </body>
 </html>
